@@ -1,5 +1,45 @@
+@font-face {
+  font-family: "My Handwriting";
+  src: url("./assets/fonts/MyHandwriting-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "My Handwriting";
+  src: url("./assets/fonts/MyHandwriting-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "My Handwriting";
+  src: url("./assets/fonts/MyHandwriting-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "My Handwriting";
+  src: url("./assets/fonts/MyHandwriting-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "My Handwriting";
+  src: url("./assets/fonts/MyHandwriting-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: "My Handwriting", Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
@@ -15,6 +55,8 @@
 
 body {
   margin: 0;
+  /* The handwriting has small lowercase letters, so it needs a larger size. */
+  font-size: 1.4em;
 }
 
 #app {
@@ -26,7 +68,7 @@ body {
 header {
   display: flex;
   justify-content: flex-end;
-  padding: 0.5em;
+  padding: 0.5rem;
 }
 
 header nav {
