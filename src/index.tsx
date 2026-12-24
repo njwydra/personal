@@ -9,6 +9,7 @@ import {
 import { Header } from "./components/Header.js";
 import { Home } from "./pages/Home/index.js";
 import { NotFound } from "./pages/_404.js";
+import "@fontsource-variable/hanken-grotesk";
 import "./style.css";
 
 export function App() {

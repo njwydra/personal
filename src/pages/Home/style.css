@@ -1,0 +1,140 @@
+.intro {
+  padding: 3rem 0 2.5rem;
+}
+
+.intro p {
+  margin-top: 1.25rem;
+  font-size: 1.25rem;
+}
+
+.street {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.5rem, 4vw, 3rem);
+}
+
+.street a {
+  display: grid;
+  justify-items: center;
+  padding-bottom: 0.75rem;
+}
+
+.street span {
+  font-family: var(--handwriting);
+  font-size: clamp(1.4rem, 4vw, 2.1rem);
+}
+
+.street a:hover span,
+.street a:focus-visible span {
+  color: var(--pencil);
+}
+
+.doodle {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+#work {
+  padding: 1rem 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 0.5rem 2rem;
+  padding: 2.25rem 0;
+  scroll-margin-top: 1rem;
+}
+
+details + details {
+  margin-top: 0.5rem;
+}
+
+summary {
+  position: relative;
+  padding: 0.75rem 3rem 0.75rem 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary p {
+  margin-top: 0.2rem;
+}
+
+summary:hover h3 {
+  color: var(--pencil);
+}
+
+.arrow {
+  position: absolute;
+  right: 0.25rem;
+  top: 0.9rem;
+  width: 1.4rem;
+  transition: transform 0.2s ease-out;
+}
+
+.arrow path {
+  stroke: var(--pencil);
+}
+
+details[open] .arrow {
+  transform: rotate(180deg);
+}
+
+.more {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 38rem;
+  padding: 0.25rem 0 1.5rem;
+}
+
+.quiet {
+  color: var(--quiet);
+}
+
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.1rem 1.5rem;
+  padding: 0.75rem 0;
+}
+
+li p:not(.quiet) {
+  grid-column: 1;
+}
+
+li .quiet {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+#contact {
+  align-items: center;
+  padding-bottom: 4rem;
+}
+
+@media (max-width: 719px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  li {
+    grid-template-columns: 1fr;
+  }
+
+  li .quiet {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
