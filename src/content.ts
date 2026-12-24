@@ -94,10 +94,10 @@ export const topics: Topic[] = [
     projects: [
       {
         title: "Staff scheduling for healthcare",
-        where: "LastMinute, side project, started 2024",
+        where: "LastMinute, side project, 2024 to 2025",
         summary: "I was the part-time founding engineer and rebuilt the product on a new stack.",
         details: [
-          "LastMinute shows managers where they're short on staff and lets them ask other teams for help.",
+          "LastMinute was built to show managers where they were short on staff and let them ask other teams for help.",
           "I set up AWS from scratch and built the first version of the main features, then handed them to a small team of contractors.",
         ],
         tools: "Next.js, Express, TypeScript, PostgreSQL, AWS",
@@ -107,12 +107,12 @@ export const topics: Topic[] = [
 ];
 
 export const jobs: Job[] = [
-  { company: "Hemlane", role: "Software engineer", dates: "Mar. 2026 to now" },
+  { company: "Hemlane", role: "Senior software engineer", dates: "Mar. 2026 to now" },
   { company: "Danelec", role: "Tech lead, then team lead", dates: "Dec. 2023 to Mar. 2026" },
   {
     company: "Nautilus Labs",
     role: "Software engineer, then senior software engineer",
-    dates: "Oct. 2021 to Nov. 2023",
+    dates: "Oct. 2021 to 2023",
   },
   {
     company: "Avanade",
