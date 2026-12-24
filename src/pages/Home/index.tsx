@@ -1,4 +1,4 @@
-import { ButtonLink, TextLink } from "../../components/SketchLink";
+import { ButtonLink } from "../../components/SketchLink";
 import { jobs, topics } from "../../content";
 import { Rule } from "../../sketch/Frame";
 import { createPen } from "../../sketch/pen";
@@ -44,13 +44,6 @@ export function Home() {
             ))}
           </section>
         ))}
-        <p class="also">
-          I've also helped a couple of small shops get set up on Shopify, including{" "}
-          <TextLink href="https://frankyguitar.com" seed={14}>
-            Franky Guitar
-          </TextLink>
-          .
-        </p>
       </section>
 
       <Rule seed={4} />

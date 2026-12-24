@@ -168,11 +168,6 @@ svg path.accent {
   clip-path: inset(0);
 }
 
-.text-link {
-  position: relative;
-  white-space: nowrap;
-}
-
 #app {
   display: flex;
   flex-direction: column;

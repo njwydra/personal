@@ -1,5 +1,5 @@
 import type { ComponentChildren } from "preact";
-import { Frame, Underline } from "../sketch/Frame";
+import { Frame } from "../sketch/Frame";
 
 type LinkProps = {
   href: string;
@@ -12,15 +12,6 @@ export function ButtonLink({ href, seed, children }: LinkProps) {
     <a class="button" href={href}>
       <Frame seed={seed} />
       <span>{children}</span>
-    </a>
-  );
-}
-
-export function TextLink({ href, seed, children }: LinkProps) {
-  return (
-    <a class="text-link" href={href}>
-      {children}
-      <Underline seed={seed} />
     </a>
   );
 }
