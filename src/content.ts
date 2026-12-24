@@ -1,22 +1,13 @@
 import type { ComponentType } from "preact";
-import {
-  GradeChart,
-  Hospital,
-  House,
-  NotebookToApp,
-  PuzzlePieces,
-  Schedule,
-  Ship,
-  SignedNotice,
-  Stopwatch,
-} from "./sketch/doodles";
+import { Hospital, House, Ship } from "./sketch/doodles";
 
 type Project = {
   title: string;
   where: string;
-  text: string[];
+  summary: string;
+  /** Shown when someone opens the project. */
+  details: string[];
   tools: string;
-  Doodle: ComponentType;
 };
 
 type Topic = {
@@ -28,9 +19,8 @@ type Topic = {
 
 type Job = {
   company: string;
-  dates: string;
   role: string;
-  text: string;
+  dates: string;
 };
 
 export const topics: Topic[] = [
@@ -40,24 +30,24 @@ export const topics: Topic[] = [
     Doodle: House,
     projects: [
       {
-        title: "Making big pages load fast",
+        title: "Faster pages for big portfolios",
         where: "Hemlane, 2026",
-        text: [
+        summary: "I rewrote slow database queries so pages load quickly for people with a lot of properties.",
+        details: [
           "Hemlane is property management software. Some people use it for a couple of rentals and some have a huge portfolio, and the same page has to work for both.",
-          "I built a giant fake portfolio to test against so I had real before and after numbers. Then I went query by query: subqueries instead of big joins, UNIONs instead of ORs, and indexes where they were missing.",
+          "I built a large fake portfolio to test against so I had before and after numbers. Then I went query by query: subqueries instead of big joins, UNIONs instead of ORs, and indexes where they were missing.",
         ],
         tools: "PostgreSQL, Rails, GraphQL, Datadog",
-        Doodle: Stopwatch,
       },
       {
-        title: "Ledgers, payments and notices",
+        title: "Trust accounting and eviction notices",
         where: "Hemlane, 2026",
-        text: [
-          "I also build the stuff people click on. I've done a lot of the trust accounting screens, like ledgers, payment requests and payouts.",
-          "I worked on eviction notices too. The rules depend on where the property is, so the notice does too, and you can sign it in the app.",
+        summary: "I build customer-facing screens for payments, ledgers and legal notices.",
+        details: [
+          "On the accounting side, that's been owner and manager ledgers, payment requests and payouts.",
+          "Eviction rules depend on where the property is, so the notices do too. You can fill one out and sign it in the app.",
         ],
         tools: "React, TypeScript, Rails, GraphQL",
-        Doodle: SignedNotice,
       },
     ],
   },
@@ -67,33 +57,33 @@ export const topics: Topic[] = [
     Doodle: Ship,
     projects: [
       {
-        title: "Boil-off gas optimization (whew)",
+        title: "Boil-off gas optimization",
         where: "Danelec, 2023 to 2026",
-        text: [
-          "Ships that carry liquefied natural gas lose a bit of it along the way as it warms up. We had a simulation for planning around that, but it lived in a Jupyter notebook.",
-          "I led the work to turn it into a web app that clients could use themselves. You set up a voyage, run it, and see when you'd arrive and what shape the cargo would be in. The front end was just me.",
+        summary: "I led the work to turn a Jupyter notebook into a web app for planning natural gas voyages.",
+        details: [
+          "Ships that carry liquefied natural gas lose a bit of it along the way as it warms up. We had a simulation for planning around that, but clients couldn't run it themselves.",
+          "In the app, you set up a voyage, run it, and see when you'd arrive and what condition the cargo would be in. I did all of the front end.",
         ],
         tools: "React, TypeScript, Go, Python",
-        Doodle: NotebookToApp,
       },
       {
-        title: "What grade will this ship get?",
+        title: "Carbon rating forecast",
         where: "Nautilus Labs, 2022",
-        text: [
-          "Big ships get a carbon rating every year, from A to E. I built a tool that looks at what a ship has done so far and works out where it'll end up in December.",
-          "You can change the speed, the days in port or the grade you're aiming for and see what happens. I was the only engineer on it and worked with data science, a product manager and a designer.",
+        summary: "I built a tool that predicts the carbon rating a ship will get at the end of the year.",
+        details: [
+          "Big ships are rated from A to E every year. The tool takes what a ship has done so far and projects the rest of the year. You can change the speed, the days in port or the grade you're aiming for and see what happens.",
+          "I was the only engineer on it and worked with data science, a product manager and a designer.",
         ],
         tools: "React, TypeScript, Python, PostgreSQL",
-        Doodle: GradeChart,
       },
       {
-        title: "Not waiting on the slowest thing",
+        title: "Loading data from several places",
         where: "Nautilus Labs, 2022",
-        text: [
-          "One page needed data from a few places, and some of them were a lot slower than others. I split it into separate requests, showed whatever came back first, and lined up the rest in the front end as it showed up.",
+        summary: "I got a page to stop waiting on its slowest data source.",
+        details: [
+          "I split one big load into separate requests, showed whatever came back first, and lined up the rest in the front end as it arrived.",
         ],
         tools: "React, TypeScript, Redis",
-        Doodle: PuzzlePieces,
       },
     ],
   },
@@ -103,48 +93,35 @@ export const topics: Topic[] = [
     Doodle: Hospital,
     projects: [
       {
-        title: "Who's working Tuesday?",
+        title: "Staff scheduling for healthcare",
         where: "LastMinute, side project, started 2024",
-        text: [
-          "LastMinute is scheduling software for healthcare staff. It shows managers where they're short and lets them ask other teams for help.",
-          "I was the founding engineer, part-time. I rebuilt the whole thing on a new stack, set up AWS from scratch, and built the first version of the main features before handing them to a small team of contractors.",
+        summary: "I was the part-time founding engineer and rebuilt the product on a new stack.",
+        details: [
+          "LastMinute shows managers where they're short on staff and lets them ask other teams for help.",
+          "I set up AWS from scratch and built the first version of the main features, then handed them to a small team of contractors.",
         ],
         tools: "Next.js, Express, TypeScript, PostgreSQL, AWS",
-        Doodle: Schedule,
       },
     ],
   },
 ];
 
 export const jobs: Job[] = [
-  {
-    company: "Hemlane",
-    dates: "Mar. 2026 to now",
-    role: "Software engineer",
-    text: "Full-stack. Performance, payments and eviction notices.",
-  },
-  {
-    company: "Danelec",
-    dates: "Dec. 2023 to Mar. 2026",
-    role: "Tech lead for front-end, then team lead for US Cloud",
-    text: "I managed a small engineering team and still spent most of my time writing code.",
-  },
+  { company: "Hemlane", role: "Software engineer", dates: "Mar. 2026 to now" },
+  { company: "Danelec", role: "Tech lead, then team lead", dates: "Dec. 2023 to Mar. 2026" },
   {
     company: "Nautilus Labs",
+    role: "Software engineer, then senior software engineer",
     dates: "Oct. 2021 to Nov. 2023",
-    role: "Software engineer II, then senior software engineer",
-    text: "Full-stack work on emissions and voyage planning for ships.",
   },
   {
     company: "Avanade",
+    role: "Front-end developer, then learning and development",
     dates: "2017 to 2021",
-    role: "Started in IT support, moved to front-end, ended up teaching",
-    text: "I built web apps for clients, got really into accessibility and testing, and helped run the 4-week onboarding for new hires.",
   },
   {
     company: "University of Michigan",
-    dates: "Finished Apr. 2017",
     role: "B.S. in Computer Science",
-    text: "",
+    dates: "Finished Apr. 2017",
   },
 ];

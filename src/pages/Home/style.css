@@ -1,12 +1,10 @@
 .intro {
-  max-width: 44rem;
   padding: 3rem 0 2.5rem;
 }
 
 .intro p {
-  margin-top: 1.5rem;
-  font-size: 1.8rem;
-  text-wrap: pretty;
+  margin-top: 1.25rem;
+  font-size: 1.25rem;
 }
 
 .street {
@@ -22,6 +20,7 @@
 }
 
 .street span {
+  font-family: var(--handwriting);
   font-size: clamp(1.4rem, 4vw, 2.1rem);
 }
 
@@ -36,94 +35,106 @@
   overflow: visible;
 }
 
-.doodle .faint {
-  stroke-width: 1;
-  opacity: 0.5;
+#work {
+  padding: 1rem 0;
 }
 
-.doodle text {
-  fill: currentColor;
-  font-size: 17px;
-}
-
-.home section {
+.row {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 0.5rem 2rem;
+  padding: 2.25rem 0;
   scroll-margin-top: 1rem;
 }
 
-.topic {
-  padding-top: 4rem;
+details + details {
+  margin-top: 0.5rem;
 }
 
-.topic article {
-  display: grid;
-  grid-template-columns: 15rem 1fr;
-  gap: 3.5rem;
-  align-items: start;
-  padding: 2.5rem 0;
+summary {
+  position: relative;
+  padding: 0.75rem 3rem 0.75rem 0;
+  list-style: none;
+  cursor: pointer;
 }
 
-.topic article p {
-  max-width: 40rem;
-  margin-top: 0.9rem;
+summary::-webkit-details-marker {
+  display: none;
 }
 
-.home .quiet {
-  font-weight: 300;
-  font-size: 1.35rem;
-}
-
-.topic h3 + .quiet {
+summary p {
   margin-top: 0.2rem;
 }
 
-#work {
-  padding-bottom: 2rem;
+summary:hover h3 {
+  color: var(--pencil);
 }
 
-#jobs,
-#contact {
-  padding: 3.5rem 0 4rem;
+.arrow {
+  position: absolute;
+  right: 0.25rem;
+  top: 0.9rem;
+  width: 1.4rem;
+  transition: transform 0.2s ease-out;
 }
 
-.jobs {
-  margin: 2rem 0 0;
+.arrow path {
+  stroke: var(--pencil);
+}
+
+details[open] .arrow {
+  transform: rotate(180deg);
+}
+
+.more {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 38rem;
+  padding: 0.25rem 0 1.5rem;
+}
+
+.quiet {
+  color: var(--quiet);
+}
+
+ol {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.jobs li {
-  position: relative;
-  max-width: 44rem;
-  padding: 0 0 2.25rem 3rem;
+li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.1rem 1.5rem;
+  padding: 0.75rem 0;
 }
 
-.jobs .quiet + p {
-  margin: 0.4rem 0;
+li p:not(.quiet) {
+  grid-column: 1;
 }
 
-.jobs li:last-child {
-  padding-bottom: 0;
+li .quiet {
+  grid-column: 2;
+  grid-row: 1;
 }
 
-.dot {
-  position: absolute;
-  left: 0;
-  top: 0.3rem;
-  width: 1.8rem;
-  height: 1.8rem;
-}
-
-#contact .button {
-  margin: 1.5rem 0 2.5rem;
+#contact {
+  align-items: center;
+  padding-bottom: 4rem;
 }
 
 @media (max-width: 719px) {
-  .topic article {
+  .row {
     grid-template-columns: 1fr;
-    gap: 1.25rem;
   }
 
-  .topic article .doodle {
-    width: 11rem;
+  li {
+    grid-template-columns: 1fr;
+  }
+
+  li .quiet {
+    grid-column: 1;
+    grid-row: auto;
   }
 }
